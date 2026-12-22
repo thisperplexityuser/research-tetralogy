@@ -82,3 +82,29 @@ lib/html.js             html -> text, title, entity decoding
 lib/http.js             timeout/sleep helpers, capped body read
 client/index.js         Plugins page row card (write-only key fields)
 ```
+
+## Chrome CDP service (what runs on the Finland server)
+
+Chrome 159 is installed at `/usr/bin/google-chrome-stable` and runs as the
+`dsh` user under `chrome-cdp.service`, listening on `127.0.0.1:9222`:
+
+```ini
+[Unit]
+Description=Headless Chrome CDP (research-tetralogy smart-extract layer 3/4)
+After=network.target
+
+[Service]
+Type=simple
+User=dsh
+Group=dsh
+Environment=HOME=/home/dsh
+ExecStart=/usr/bin/google-chrome-stable --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --remote-debugging-port=9222 --remote-debugging-address=127.0.0.1 --remote-allow-origins=* --user-data-dir=/home/dsh/.chrome-cdp --window-size=1280,900 --no-first-run --no-default-browser-check --disable-background-networking --disable-component-update --disable-sync --mute-audio about:blank
+Restart=on-failure
+RestartSec=5
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Verify: `curl -s http://127.0.0.1:9222/json/version` and `ss -ltnp | grep 9222`.
