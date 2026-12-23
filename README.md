@@ -3,6 +3,23 @@
 A DeepSeek Harness host plugin that gives DSH the same research plumbing Hermes uses:
 a Tavily-backed `web_search` and a five-layer **smart-extract** fetch chain.
 
+## Where are the API-key settings?
+
+Open **Plugins** (left sidebar) -> **Installed**. Under the built-in plugin
+settings list you will see a **Research Tetralogy** card ("Tavily / Exa /
+Firecrawl API keys and CDP settings"). Open it and enter:
+
+- **Tavily API key**
+- **Exa API key**
+- **Firecrawl API key**
+- **Chrome CDP URL**
+
+then click **Save keys**. The same form is also reachable from the bundle
+page: Installed plugins -> research-tetralogy -> Components -> research-tetralogy
+(the row button at the bottom of that page).
+
+
+
 ## What it registers
 
 - `ctx.web` **search provider** id `tavily` — DSH's `web_search` tool calls it.
@@ -34,8 +51,9 @@ Every accepted payload passes the shared gate: no challenge marker in the first
 
 ## Settings (API keys)
 
-Open **Plugins** in the DSH Web UI, select the `research-tetralogy` bundle and
-open its row page. The card has three write-only fields:
+**Plugins -> Installed -> Research Tetralogy** opens the settings card directly.
+Alternatively open the `research-tetralogy` bundle and click its
+`research-tetralogy` row (under Components). The card has three write-only fields:
 
 - **Tavily API key** — required (web_search + extraction layer 2)
 - **Exa API key** — optional (layer 4)

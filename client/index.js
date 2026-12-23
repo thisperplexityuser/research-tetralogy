@@ -148,8 +148,14 @@ window.__ModuleLoader__.load({
     }
 
     function apply(ctx) {
+      // The row page under the bundle's Components section (the original path).
       ctx.slots.inject('plugins.row.config', () =>
         ctx.slots.register({ name: 'plugins.row.config', key: 'research-tetralogy#research-tetralogy' }, KeyCard))
+      // A top-level "Research Tetralogy" card in Plugins -> Installed, so the
+      // API-key form is one click away instead of hidden at the bottom of the
+      // bundle page. The item id must equal the config namespace (the row id).
+      ctx.slots.inject('plugins.item', () =>
+        ctx.slots.register({ name: 'plugins.item', id: 'research-tetralogy', label: 'Research Tetralogy', order: 100 }, KeyCard))
     }
 
     exports.name = 'research-tetralogy'

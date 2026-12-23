@@ -1,7 +1,7 @@
 {
   "name": "research-tetralogy",
-  "version": "0.1.0",
-  "description": "DeepSeek Harness plugin: Tavily web_search provider + five-layer smart-extract web fetch provider + a multi-URL web_extract tool, with its own API-key settings page.",
+  "version": "0.1.1",
+  "description": "DeepSeek Harness plugin: Tavily web_search provider + five-layer smart-extract web fetch provider + a multi-URL web_extract tool, with built-in API-key settings.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
