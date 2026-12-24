@@ -1,13 +1,15 @@
 {
   "name": "research-tetralogy",
-  "version": "0.1.1",
-  "description": "DeepSeek Harness plugin: Tavily web_search provider + five-layer smart-extract web fetch provider + a multi-URL web_extract tool, with built-in API-key settings.",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness plugin: ordered, parallel-capable smart web search and web extraction pipelines, per-provider multi-key rotation with keys stored in the DSH credential store, and the web_extract tool.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./client/index.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "dsh": {
@@ -22,13 +24,16 @@
     "lib",
     "client",
     "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
     "README.md"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22",
+    "dsh": "^0.3.0-rc.4"
   },
   "scripts": {
-    "test": "node test/unit.mjs"
+    "test": "node --test test/unit.mjs"
   },
   "license": "MIT",
   "repository": {
@@ -42,6 +47,11 @@
     "web-search",
     "web-extract",
     "tavily",
-    "smart-extract"
+    "exa",
+    "firecrawl",
+    "keenable",
+    "anysearch",
+    "zenrows",
+    "scrapingant"
   ]
 }

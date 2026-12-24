@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Research tetralogy",
+    "description": "جست‌وجوی وب هوشمند (smart-search) و خواندن صفحه (smart-extract) و ابزار web_extract را ثبت می‌کند. ترتیب مرحله‌ها و گروه‌های موازی providerها را از Plugins ← Installed ← Research tetralogy تنظیم کنید — providerهای دارای API اول و روش‌های بی‌کلید (fetch مستقیم، Chrome CDP و آرشیو) در آخر. برای هر provider می‌توانید چند کلید (چند حساب) اضافه کنید. کلیدها در credential store دی‌پی‌سی‌هارنس ذخیره می‌شوند، نه در config پلاگین. خاموش کردن پلاگین providerها و ابزار آن را حذف می‌کند."
+  }
+}

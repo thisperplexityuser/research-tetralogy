@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Research tetralogy",
+    "description": "Registers smart web search (smart-search) and smart page extraction (smart-extract) plus the web_extract tool. Choose ordered stages and parallel provider groups — API providers first, keyless direct HTTP / Chrome CDP / archive last — and manage multiple API keys per provider in Plugins → Installed → Research tetralogy. Keys are stored in the DSH credential store, never in plugin configuration. Turning the plugin off removes its providers and the tool."
+  }
+}

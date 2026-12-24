@@ -1,16 +1,14 @@
 # research-tetralogy bundle patch
 #
-# 1. Mount the plugin row: this registers the `tavily` search provider, the
-#    `smart-extract` fetch provider and the `web_extract` tool.
-# 2. Pin the web seam to those providers (the shipped fetch provider is the
-#    plain `http` fetcher; the shipped search default follows the DeepSeek
-#    route). A profile or home patch can override these, and the official
-#    "Web search and fetch" settings page can change them at runtime.
+# 1. Mount the plugin row: registers `smart-search` (web_search), `smart-extract`
+#    (web_fetch) and the `web_extract` tool.
+# 2. Pin the web seam to those providers. A profile or home patch can override
+#    these, and Plugins -> Web search and fetch can change them at runtime.
 - insert:
     - id: research-tetralogy
       name: research-tetralogy
 
 - id: web
   config:
-    searchProvider: tavily
+    searchProvider: smart-search
     fetchProvider: smart-extract
